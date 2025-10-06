@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Travel Booking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .destination-card, .hotel-card, .flight-card {
+            transition: transform 0.3s ease;
+        }
+        .destination-card:hover, .hotel-card:hover, .flight-card:hover {
+            transform: translateY(-5px);
+        }
+        .page-section {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .nav-active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .search-tab {
+            cursor: pointer;
+            padding: 12px 24px;
+            border-radius: 8px 8px 0 0;
+        }
+        .search-tab.active {
+            background-color: white;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-plane-departure text-3xl text-blue-500 mr-2"></i>
+                <h1 class="text-2xl font-bold text-gray-800">Wander</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="home">Home</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="flights">Flights</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="hotels">Hotels</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="packages">Packages</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="destinations">Destinations</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                
+                
+                <button class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition login-btn">Login</button>
+                <button class="md:hidden text-gray-700 mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-500 nav-link" data-page="home">Home</a>
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-500 nav-link" data-page="flights">Flights</a>
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-500 nav-link" data-page="hotels">Hotels</a>
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-500 nav-link" data-page="packages">Packages</a>
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-500 nav-link" data-page="destinations">Destinations</a>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero-bg text-white py-24 md:py-32">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Discover Your Next Adventure</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl">Find and book your perfect trip with our exclusive deals and personalized recommendations.</p>
+                
+                <!-- Search Tabs -->
+                <div class="bg-gray-800 bg-opacity-70 rounded-t-lg flex flex-wrap">
+                    <div class="search-tab active" data-search="flights">
+                        <i class="fas fa-plane mr-2"></i> Flights
+                    </div>
+                    <div class="search-tab" data-search="hotels">
+                        <i class="fas fa-hotel mr-2"></i> Hotels
+                    </div>
+                    <div class="search-tab" data-search="packages">
+                        <i class="fas fa-suitcase mr-2"></i> Packages
+                    </div>
+                </div>
+                
+                <!-- Search Forms -->
+                <div class="bg-white rounded-b-lg rounded-tr-lg p-6 text-gray-800">
+                    <!-- Flight Search -->
+                    <div id="flight-search" class="search-form active">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">From</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City or Airport">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">To</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City or Airport">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Departure</label>
+                                <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Return</label>
+                                <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="one-way" class="mr-2">
+                                <label for="one-way">One-way</label>
+                            </div>
+                            <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Flights</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Search -->
+                    <div id="hotel-search" class="search-form hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Destination</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City, Hotel, or Area">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Check-in</label>
+                                <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Check-out</label>
+                                <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Guests & Rooms</label>
+                                <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>1 Room, 2 Adults</option>
+                                    <option>1 Room, 1 Adult</option>
+                                    <option>1 Room, 2 Adults, 1 Child</option>
+                                    <option>2 Rooms, 4 Adults</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Hotels</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Search -->
+                    <div id="package-search" class="search-form hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Destination</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Where do you want to go?">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Dates</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Select dates">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Travelers</label>
+                                <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>2 Adults</option>
+                                    <option>1 Adult</option>
+                                    <option>2 Adults, 1 Child</option>
+                                    <option>2 Adults, 2 Children</option>
+                                    <option>Family (4+)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Packages</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Destinations -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Popular Destinations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Destination 1 -->
+<div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="h-48 relative">
+        <img 
+            src="images/paris.jpeg" 
+            alt="Paris, France" 
+            class="w-full h-full object-cover"
+        >
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            <h3 class="text-white font-bold text-xl">Paris, France</h3>
+            <p class="text-gray-200">From $599</p>
+        </div>
+    </div>
+</div>               
+                    <!-- Destination 2 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="h-48 relative">
+        <img 
+            src="images/bali.jpeg" 
+            alt="Bali, Indonesia" 
+            class="w-full h-full object-cover"
+        >
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            <h3 class="text-white font-bold text-xl">Bali, Indonesia</h3>
+            <p class="text-gray-200">From $499</p>
+        </div>
+    </div>
+</div>               
+                   
+                    <!-- Destination 3 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="h-48 relative">
+        <img 
+            src="images/swissalps.jpeg" 
+            alt="Swiss, Alps" 
+            class="w-full h-full object-cover"
+        >
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            <h3 class="text-white font-bold text-xl">Swiss, Alps</h3>
+            <p class="text-gray-200">From $700</p>
+        </div>
+    </div>
+</div>               
+                  
+                    <!-- Destination 4 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="h-48 relative">
+        <img 
+            src="images/tokyo.jpeg" 
+            alt="Tokyo, Japan" 
+            class="w-full h-full object-cover"
+        >
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            <h3 class="text-white font-bold text-xl">Tokyo, Japan</h3>
+            <p class="text-gray-200">From $850</p>
+        </div>
+    </div>
+</div>               
+
+                
+                <div class="text-center mt-12">
+                    <button class="bg-blue-500 text-white px-6 py-3 rounded-md text-lg font-medium hover:bg-blue-600 transition explore-destinations-btn">Explore All Destinations</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="py-16 bg-blue-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Special Offers</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Offer 1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-yellow-400 flex items-center justify-center">
+                            <i class="fas fa-percent text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Early Bird Special</h3>
+                            <p class="text-gray-600 mb-4">Book 60 days in advance and save up to 30% on selected hotels.</p>
+                            <button class="text-blue-500 font-medium hover:text-blue-700 transition">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Offer 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-green-500 flex items-center justify-center">
+                            <i class="fas fa-plane text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Last Minute Deals</h3>
+                            <p class="text-gray-600 mb-4">Spontaneous traveler? Grab our last-minute flight deals at discounted prices.</p>
+                            <button class="text-blue-500 font-medium hover:text-blue-700 transition">View Deals →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Offer 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-purple-500 flex items-center justify-center">
+                            <i class="fas fa-suitcase text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">All-Inclusive Packages</h3>
+                            <p class="text-gray-600 mb-4">Stress-free vacation with our all-inclusive flight + hotel packages.</p>
+                            <button class="text-blue-500 font-medium hover:text-blue-700 transition">Explore Packages →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What Travelers Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Sarah Johnson</h4>
+                                <p class="text-gray-600">Paris, France Trip</p>
+                            </div>
+                        </div>
+                        <p class="italic text-gray-700">"Wanderlust made planning our Paris vacation so easy! The hotel recommendations were perfect and we saved over $200 on our flights."</p>
+                        <div class="flex text-yellow-400 mt-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Michael Chen</h4>
+                                <p class="text-gray-600">Bali, Indonesia Trip</p>
+                            </div>
+                        </div>
+                        <p class="italic text-gray-700">"The all-inclusive package to Bali was incredible value. Everything was perfectly arranged and we had the trip of a lifetime!"</p>
+                        <div class="flex text-yellow-400 mt-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Jessica Williams</h4>
+                                <p class="text-gray-600">Tokyo, Japan Trip</p>
+                            </div>
+                        </div>
+                        <p class="italic text-gray-700">"I was hesitant to book online, but Wanderlust exceeded my expectations. The customer service was exceptional when I had to change my flight."</p>
+                        <div class="flex text-yellow-400 mt-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Flights Page -->
+    <section id="flights" class="page-section">
+        <div class="bg-blue-500 text-white py-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold">Find Your Flight</h1>
+                <p class="text-xl mt-2">Search thousands of flights from hundreds of airlines</p>
+            </div>
+        </div>
+
+        <div class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <!-- Flight Search Form -->
+                <div class="bg-gray-100 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Search Flights</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">From</label>
+                            <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City or Airport">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">To</label>
+                            <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City or Airport">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Departure</label>
+                            <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Travelers</label>
+                            <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>1 Adult</option>
+                                <option>2 Adults</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>2 Adults, 2 Children</option>
+                                <option>3+ Adults</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="one-way-flight" class="mr-2">
+                            <label for="one-way-flight">One-way</label>
+                        </div>
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Flights</button>
+                    </div>
+                </div>
+                
+                <!-- Flight Results -->
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Popular Flight Routes</h2>
+                <div class="space-y-6">
+                    <!-- Flight 1 -->
+                    <div class="flight-card bg-white rounded-lg shadow-md p-6 flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-4 md:mb-0">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-plane text-blue-500 mr-2"></i>
+                                <h3 class="text-xl font-bold text-gray-800">New York to Paris</h3>
+                            </div>
+                            <p class="text-gray-600">Multiple airlines · Non-stop available</p>
+                        </div>
+                        <div class="text-center mb-4 md:mb-0">
+                            <p class="text-gray-600">Starting from</p>
+                            <p class="text-2xl font-bold text-blue-500">$489</p>
+                        </div>
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">View Flights</button>
+                    </div>
+                    
+                    <!-- Flight 2 -->
+                    <div class="flight-card bg-white rounded-lg shadow-md p-6 flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-4 md:mb-0">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-plane text-blue-500 mr-2"></i>
+                                <h3 class="text-xl font-bold text-gray-800">Los Angeles to Tokyo</h3>
+                            </div>
+                            <p class="text-gray-600">Multiple airlines · 1 stop available</p>
+                        </div>
+                        <div class="text-center mb-4 md:mb-0">
+                            <p class="text-gray-600">Starting from</p>
+                            <p class="text-2xl font-bold text-blue-500">$699</p>
+                        </div>
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">View Flights</button>
+                    </div>
+                    
+                    <!-- Flight 3 -->
+                    <div class="flight-card bg-white rounded-lg shadow-md p-6 flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-4 md:mb-0">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-plane text-blue-500 mr-2"></i>
+                                <h3 class="text-xl font-bold text-gray-800">London to Dubai</h3>
+                            </div>
+                            <p class="text-gray-600">Multiple airlines · Non-stop available</p>
+                        </div>
+                        <div class="text-center mb-4 md:mb-0">
+                            <p class="text-gray-600">Starting from</p>
+                            <p class="text-2xl font-bold text-blue-500">$389</p>
+                        </div>
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">View Flights</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Page -->
+    <section id="hotels" class="page-section">
+        <div class="bg-blue-500 text-white py-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold">Find Your Perfect Stay</h1>
+                <p class="text-xl mt-2">Discover hotels, resorts, and vacation rentals worldwide</p>
+            </div>
+        </div>
+
+        <div class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <!-- Hotel Search Form -->
+                <div class="bg-gray-100 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Search Hotels</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Destination</label>
+                            <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City, Hotel, or Area">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Check-in</label>
+                            <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Check-out</label>
+                            <input type="date" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Guests & Rooms</label>
+                            <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>1 Room, 2 Adults</option>
+                                <option>1 Room, 1 Adult</option>
+                                <option>1 Room, 2 Adults, 1 Child</option>
+                                <option>2 Rooms, 4 Adults</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Hotels</button>
+                    </div>
+                </div>
+                
+                <!-- Hotel Results -->
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Popular Hotels</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Hotel 1 -->
+                    <div class="hotel-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center">
+                            <i class="fas fa-hotel text-4xl text-gray-500"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Grand Plaza Hotel</h3>
+                            <p class="text-gray-600 mb-2">Paris, France</p>
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600">4.8 (1,243 reviews)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per night</p>
+                                    <p class="text-2xl font-bold text-blue-500">$189</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Deal</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel 2 -->
+                    <div class="hotel-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center">
+                            <i class="fas fa-umbrella-beach text-4xl text-gray-500"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Oceanview Resort</h3>
+                            <p class="text-gray-600 mb-2">Bali, Indonesia</p>
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600">4.5 (892 reviews)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per night</p>
+                                    <p class="text-2xl font-bold text-blue-500">$159</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Deal</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel 3 -->
+                    <div class="hotel-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gray-300 flex items-center justify-center">
+                            <i class="fas fa-mountain text-4xl text-gray-500"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Alpine Lodge</h3>
+                            <p class="text-gray-600 mb-2">Swiss Alps</p>
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="ml-2 text-gray-600">4.9 (567 reviews)</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per night</p>
+                                    <p class="text-2xl font-bold text-blue-500">$219</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Deal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Page -->
+    <section id="packages" class="page-section">
+        <div class="bg-blue-500 text-white py-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold">Vacation Packages</h1>
+                <p class="text-xl mt-2">All-inclusive deals for the perfect getaway</p>
+            </div>
+        </div>
+
+        <div class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <!-- Package Search Form -->
+                <div class="bg-gray-100 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Search Packages</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Destination</label>
+                            <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Where do you want to go?">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Dates</label>
+                            <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Select dates">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Travelers</label>
+                            <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>2 Adults</option>
+                                <option>1 Adult</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>2 Adults, 2 Children</option>
+                                <option>Family (4+)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition">Search Packages</button>
+                    </div>
+                </div>
+                
+                <!-- Package Results -->
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Featured Packages</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Package 1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-purple-500 flex items-center justify-center">
+                            <i class="fas fa-suitcase text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Paris Romance Package</h3>
+                            <p class="text-gray-600 mb-4">5 days, 4 nights in the city of love</p>
+                            <ul class="text-gray-600 mb-4 space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Round-trip flights</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>4-star hotel accommodation</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Daily breakfast</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>City tour included</span>
+                                </li>
+                            </ul>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per person</p>
+                                    <p class="text-2xl font-bold text-blue-500">$1,199</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-green-500 flex items-center justify-center">
+                            <i class="fas fa-umbrella-beach text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Bali Beach Escape</h3>
+                            <p class="text-gray-600 mb-4">7 days, 6 nights in tropical paradise</p>
+                            <ul class="text-gray-600 mb-4 space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Round-trip flights</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Beachfront resort</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>All meals included</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Spa treatment</span>
+                                </li>
+                            </ul>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per person</p>
+                                    <p class="text-2xl font-bold text-blue-500">$1,499</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-48 bg-yellow-500 flex items-center justify-center">
+                            <i class="fas fa-mountain text-6xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Swiss Alps Adventure</h3>
+                            <p class="text-gray-600 mb-4">6 days, 5 nights in the mountains</p>
+                            <ul class="text-gray-600 mb-4 space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Round-trip flights</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Mountain lodge accommodation</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Breakfast & dinner included</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Ski passes included</span>
+                                </li>
+                            </ul>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">per person</p>
+                                    <p class="text-2xl font-bold text-blue-500">$1,799</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Page -->
+    <section id="destinations" class="page-section">
+        <div class="bg-blue-500 text-white py-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold">Explore Destinations</h1>
+                <p class="text-xl mt-2">Discover amazing places around the world</p>
+            </div>
+        </div>
+
+        <div class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Destination 1 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <img 
+            src="images/paris.jpeg" 
+            alt="Paris, France" 
+            class="w-full h-full object-cover"
+        >
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">Paris, France</h3>
+                                <p class="text-gray-200">The City of Light</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Experience romance, art, and cuisine in one of the world's most beautiful cities.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$599</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination 2 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <img 
+            src="images/bali.jpeg" 
+            alt="Bali, Indonesia" 
+            class="w-full h-full object-cover"
+        >
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">Bali, Indonesia</h3>
+                                <p class="text-gray-200">Island of the Gods</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Relax on pristine beaches, explore ancient temples, and experience vibrant culture.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$799</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination 3 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <i class="fas fa-mountain text-4xl text-gray-500"></i>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">Swiss Alps</h3>
+                                <p class="text-gray-200">Mountain Paradise</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Ski, hike, and enjoy breathtaking mountain scenery in this winter wonderland.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$899</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination 4 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <i class="fas fa-torii-gate text-4xl text-gray-500"></i>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">Tokyo, Japan</h3>
+                                <p class="text-gray-200">The Future is Here</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Experience the perfect blend of traditional culture and cutting-edge technology.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$699</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination 5 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <i class="fas fa-archway text-4xl text-gray-500"></i>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">Rome, Italy</h3>
+                                <p class="text-gray-200">The Eternal City</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Walk through history, enjoy incredible food, and experience la dolce vita.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$649</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination 6 -->
+                    <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="h-64 bg-gray-300 flex items-center justify-center relative">
+                            <i class="fas fa-globe-americas text-4xl text-gray-500"></i>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-white font-bold text-xl">New York, USA</h3>
+                                <p class="text-gray-200">The City That Never Sleeps</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4">Experience the energy of Broadway, world-class museums, and iconic landmarks.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-600 text-sm">Packages from</p>
+                                    <p class="text-xl font-bold text-blue-500">$549</p>
+                                </div>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-plane-departure text-2xl text-blue-400 mr-2"></i>
+                        <h3 class="text-xl font-bold">Wanderlust</h3>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner for unforgettable travel experiences around the world.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition nav-link" data-page="flights">Flights</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition nav-link" data-page="hotels">Hotels</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition nav-link" data-page="packages">Packages</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Cancellation Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Wanderlust Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Login to Your Account</h3>
+                    <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="loginEmail">Email Address</label>
+                        <input class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" id="loginEmail" placeholder="Your Email" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="loginPassword">Password</label>
+                        <input class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="loginPassword" placeholder="Your Password" required>
+                    </div>
+                    
+                    <div class="mb-4 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="rememberMe" class="mr-2">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:text-blue-700">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-md w-full hover:bg-blue-600 transition">Login</button>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-gray-600">Don't have an account? <a href="#" class="text-blue-500 hover:text-blue-700">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const pageSections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const searchTabs = document.querySelectorAll('.search-tab');
+        const searchForms = document.querySelectorAll('.search-form');
+        const loginBtn = document.querySelector('.login-btn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const loginForm = document.getElementById('loginForm');
+        const exploreDestinationsBtn = document.querySelector('.explore-destinations-btn');
+
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('nav-active'));
+                link.classList.add('nav-active');
+                
+                // Show target page
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetPage) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search Tabs
+        searchTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const searchType = tab.getAttribute('data-search');
+                
+                // Update active tab
+                searchTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding search form
+                searchForms.forEach(form => {
+                    form.classList.add('hidden');
+                    if (form.id === `${searchType}-search`) {
+                        form.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+
+        // Login Modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+        });
+
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Login Form Submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login functionality would be implemented here!');
+            loginModal.classList.add('hidden');
+        });
+
+        // Explore Destinations Button
+        if (exploreDestinationsBtn) {
+            exploreDestinationsBtn.addEventListener('click', () => {
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === 'destinations') {
+                        link.click();
+                    }
+                });
+            });
+        }
+
+        // Set minimum dates for date inputs to today
+        const today = new Date().toISOString().split('T')[0];
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        dateInputs.forEach(input => {
+            input.setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
